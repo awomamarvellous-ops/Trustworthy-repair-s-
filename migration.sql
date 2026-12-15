@@ -1,0 +1,6 @@
+ALTER TABLE bookings ADD COLUMN quote_amount TEXT;
+ALTER TABLE bookings ADD COLUMN quote_msg TEXT;
+ALTER TABLE bookings ADD COLUMN approval INTEGER DEFAULT 0;
+ALTER TABLE bookings ADD COLUMN photos INTEGER DEFAULT 0;
+ALTER TABLE bookings ADD COLUMN fb_rating INTEGER;
+ALTER TABLE bookings ADD COLUMN fb_text TEXT;

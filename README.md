@@ -1,29 +1,28 @@
-# TRUSTWORTH REPAIRS — launch guide (flat folder, one Cloudflare Worker)
+# Phase 2 update — replace these files in GitHub (keep YOUR wrangler.toml)
 
-Files: index.html (site), worker.js (site server + booking/admin API), schema.sql, wrangler.toml.
+Replace in the repo: index.html, worker.js, schema.sql. Add: migration.sql.
 
-## 1. Database
-Cloudflare > Storage & Databases > D1 > Create database `trustworth`.
-Console tab > paste schema.sql > Execute.
-Copy the database ID into wrangler.toml (database_id).
+## 1. Database (once)
+D1 > trustworth > Console > paste migration.sql > Execute.
+(If you see "duplicate column" for a line, that column already exists; run the others.)
 
-## 2. GitHub
-Create a private repo, upload ALL these files (no folders needed), commit.
+## 2. wrangler.toml — add these lines (do not replace your file)
+Under compatibility_date add:   keep_vars = true
+(prevents deploys from deleting variables you set in the dashboard)
+Change name to:  name = "trustworthy-repair-s"
 
-## 3. Deploy
-Workers & Pages > Create > Import a repository > pick the repo.
-Build command: leave empty. Deploy command: npx wrangler deploy
+## 3. Photo uploads (optional, needs R2)
+Cloudflare > R2 > Create bucket `trustworth-files`, then add to wrangler.toml:
 
-## 4. Secrets
-Worker > Settings > Variables and Secrets > add as Secrets:
-- ADMIN_PASSWORD = long password only you know
-- ADMIN_SECRET = any random string, 40+ characters
-Redeploy.
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "trustworth-files"
 
-## 5. Test
-Open your *.workers.dev address. Submit a booking from a phone. Open /#lg, sign in, change its status. Check the tracker.
+Do NOT add this before the bucket exists, or the deploy fails.
 
-## 6. Domain
-Worker > Settings > Domains & Routes > Add custom domain.
+## 4. Email alerts (optional, free Resend account)
+Create a Resend account, verify a sender, copy the API key. Add as Secrets: RESEND_KEY, MAIL_FROM (e.g. "TRUSTWORTH <info@yourdomain.com>"), ADMIN_EMAIL (your inbox).
+Without these the site works; emails are simply skipped.
 
-Before announcing: add real phone/WhatsApp/address in index.html, real photos, and your fee/warranty/service-area wording.
+## 5. Admin login problems
+Add ADMIN_PASSWORD and ADMIN_SECRET under Settings > Variables and Secrets as type SECRET, then redeploy. The login box now shows the exact error.
