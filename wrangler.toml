@@ -1,4 +1,4 @@
-name = "trustworth-repairs"
+name = "trustworth-repair-s"
 main = "worker.js"
 compatibility_date = "2024-11-01"
 
@@ -6,3 +6,4 @@ compatibility_date = "2024-11-01"
 binding = "DB"
 database_name = "trustworth"
 database_id = "9a92e203-bd51-4da7-9c92-b4ab263acc20"
+keep_vars = true
